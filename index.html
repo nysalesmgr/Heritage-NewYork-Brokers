@@ -126,7 +126,7 @@
 // Only emails at these companies can open the page. To add a company, add its
 // name (the part before .com) to the list. This is a courtesy gate, not
 // security: the page itself is public.
-const ALLOWED_COMPANIES = ["airea", "uswoo", "uhomes", "hooli", "acreny", "theairea", "anyhomeus", "ehomiegroup", "hoolihome", "awehome", "usaplanethome", "voro", "hericoll"];
+const ALLOWED_COMPANIES = ["airea", "uswoo", "uhomes", "hooli", "acreny", "theairea", "anyhomeus", "ehomiegroup", "hoolihome", "awehome", "usaplanethome", "voro", "hericoll", "uswoony"];
 const GATE_KEY = "hc_broker_email_v1";
 function gateCompany(email) {
   const m = /^[^\s@]+@([^\s@]+)$/.exec(String(email || "").trim().toLowerCase());
