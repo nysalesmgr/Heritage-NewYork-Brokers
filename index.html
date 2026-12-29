@@ -137,10 +137,25 @@ function gateCompany(email) {
   if (labels.length >= 3 && ["co", "com", "net", "org", "gov", "edu", "ac"].indexOf(labels[i]) !== -1) i -= 1;
   return labels[i];
 }
-function gateAllowed(email) { const c = gateCompany(email); return !!c && ALLOWED_COMPANIES.indexOf(c) !== -1; }
+// Individual email addresses allowed even though their company is not on the list above.
+const ALLOWED_EMAILS = ["freyay@homixny.com"];
+function gateAllowed(email) { const e = String(email || "").trim().toLowerCase(); if (ALLOWED_EMAILS.indexOf(e) !== -1) return true; const c = gateCompany(email); return !!c && ALLOWED_COMPANIES.indexOf(c) !== -1; }
 let _gateStart = null, _gateStarted = false;
 function startWhenAllowed(fn) { _gateStart = fn; gateInit(); }
+const ACCESS_LOG_URL = "https://gldccgiydcbcgmbpgtnh.supabase.co/rest/v1/hc_broker_access";
+const ACCESS_LOG_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdsZGNjZ2l5ZGNiY2dtYnBndG5oIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODIzOTUxNzMsImV4cCI6MjA5Nzk3MTE3M30.Kfz2RPOp4S15hXvwPOfpMZPnmuIoA211a_YsmQDtSck";
+const ACCESS_PAGE = "ny";
+let _accessLogged = false;
+function logAccess(email) {
+  if (_accessLogged) return; _accessLogged = true;
+  try {
+    fetch(ACCESS_LOG_URL, { method: "POST", keepalive: true,
+      headers: { "apikey": ACCESS_LOG_KEY, "Authorization": "Bearer " + ACCESS_LOG_KEY, "Content-Type": "application/json", "Prefer": "return=minimal" },
+      body: JSON.stringify({ email: email, company: gateCompany(email), page: ACCESS_PAGE }) }).catch(function () {});
+  } catch (e) {}
+}
 function gateOpen(email) {
+  logAccess(email);
   document.body.classList.remove("gate-locked");
   document.getElementById("gateWho").textContent = email;
   document.getElementById("gateSwitch").style.display = "block";
