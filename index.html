@@ -138,7 +138,7 @@ function gateCompany(email) {
   return labels[i];
 }
 // Individual email addresses allowed even though their company is not on the list above.
-const ALLOWED_EMAILS = ["freyay@homixny.com"];
+const ALLOWED_EMAILS = ["freyay@homixny.com", "dcai@homixny.com"];
 function gateAllowed(email) { const e = String(email || "").trim().toLowerCase(); if (ALLOWED_EMAILS.indexOf(e) !== -1) return true; const c = gateCompany(email); return !!c && ALLOWED_COMPANIES.indexOf(c) !== -1; }
 let _gateStart = null, _gateStarted = false;
 function startWhenAllowed(fn) { _gateStart = fn; gateInit(); }
